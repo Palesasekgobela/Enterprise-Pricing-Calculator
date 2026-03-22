@@ -1,0 +1,42 @@
+﻿@{
+    ViewBag.Title = "Pricing Calculator";
+}
+
+<div class="container mt-5">
+    <div class="card bg-secondary text-light shadow p-4 rounded-4">
+        <h2 class="text-center mb-4 text-warning"> Pricing Calculator</h2>
+
+        <form method="post" asp-action="Index">
+            <div class="mb-3">
+                <label class="form-label">Enter Subtotal</label>
+                <input type="number" name="subtotal" step="0.01"
+                       class="form-control bg-dark text-light border-0"
+                       placeholder="Enter amount" required />
+            </div>
+
+            <div class="d-grid">
+                <button type="submit" class="btn btn-warning fw-bold">
+                    Calculate
+                </button>
+            </div>
+        </form>
+
+        @if (ViewBag.FinalTotal != null)
+        {
+            <div class="mt-4">
+                <h4 class="text-warning">Results</h4>
+                <ul class="list-group">
+                    <li class="list-group-item bg-dark text-light">
+                        Discount: <strong>@ViewBag.Discount</strong>
+                    </li>
+                    <li class="list-group-item bg-dark text-light">
+                        VAT: <strong>@ViewBag.VAT</strong>
+                    </li>
+                    <li class="list-group-item bg-warning text-dark fw-bold">
+                        Final Total: @ViewBag.FinalTotal
+                    </li>
+                </ul>
+            </div>
+        }
+    </div>
+</div>
